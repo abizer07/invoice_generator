@@ -1,0 +1,8 @@
+body {
+  font-family: "Inter", sans-serif;
+}
+.card {
+  max-width: 400px;
+  margin: 5px auto;
+  border-radius: 12px;
+}
