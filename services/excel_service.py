@@ -1,12 +1,9 @@
 import os
-from datetime import datetime
 from openpyxl import Workbook, load_workbook
+from datetime import datetime
 
+def save_to_excel(invoice_data, excel_file="invoices.xlsx"):
 
-def save_to_excel(invoice_data):
-    excel_file = "invoices.xlsx"
-
-    # Create file with headers if it doesn’t exist
     if not os.path.exists(excel_file):
         wb = Workbook()
         ws = wb.active
@@ -16,28 +13,23 @@ def save_to_excel(invoice_data):
             "Date",
             "Customer Name",
             "Customer Email",
+            "GST Number",
             "Item Name",
             "Quantity",
             "Price",
-            "Total"
+            "Total",
         ])
     else:
         wb = load_workbook(excel_file)
         ws = wb.active
 
-    # Default values if not present
-    invoice_no = invoice_data.get("invoice_no", f"INV-{datetime.now().strftime('%Y%m%d%H%M%S')}")
-    date = invoice_data.get("date", datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
-    customer_name = invoice_data.get("customer_name", "")
-    customer_email = invoice_data.get("customer_email", "")
-
-    # Add each item as a new row
     for item in invoice_data["items"]:
         ws.append([
-            invoice_no,
-            date,
-            customer_name,
-            customer_email,
+            invoice_data["invoice_no"],
+            invoice_data["date"],
+            invoice_data["customer_name"],
+            invoice_data["customer_email"],
+            invoice_data["gst_number"],
             item["name"],
             item["quantity"],
             item["price"],
