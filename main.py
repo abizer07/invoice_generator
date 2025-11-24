@@ -76,7 +76,7 @@ async def generate_invoice(
         grand_total=grand_total,
         currency=settings.CURRENCY,
         filename=pdf_path,
-        logo_path=settings.LOGO_PATH
+        logo_path=None
     )
 
     # ---------------- EXCEL RECORD ----------------
